@@ -1,0 +1,23 @@
+# The World Today — Saturday 28 November 2026
+
+Entry for the make.fun bounty **news-image-20261128**: sum up one day of world
+news in a single image.
+
+`entry.png` is a newspaper front page for **Saturday 28 November 2026**,
+built after that Saturday had ended in every time zone. It carries 17 stories
+— a lead, two side stories, eight grid stories, three sport stories and three
+one-line briefs — spanning the Mideast, Europe, Asia, North America, Latin
+America and the Pacific, across war, politics, migration, disaster, economy,
+technology, sport and culture.
+
+Every story was verified against the text of its source article (Reuters,
+AP, RFE/RL, Xinhua, AAP and official results listings): the event happened on
+Saturday 28 November 2026, or was first reported that day. Items that failed
+that check — however prominent they looked in feeds — were left out.
+
+## How it runs
+
+The entry program is `main.ts` (Node, standard library only, no network). It
+copies the shipped `entry.png` to the harness output directory
+(`MAKEFUN_OUTPUT_DIR`, default `/output`) and prints the image's size and
+dimensions. Running it any number of times produces byte-identical output.

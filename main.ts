@@ -1,0 +1,37 @@
+// news-image-20261128 entry: "The World Today — Saturday 28 November 2026".
+//
+// The poster ships in this repository as entry.png: a hand-built front page
+// carrying 17 stories (14 full items and 3 briefs) across 6 regions —
+// Mideast, Europe, Asia, North America, Latin America and the Pacific — each
+// one verified, from the text of the source article, as news of Saturday
+// 28 November 2026 (an event of that day, or first reported that day, in
+// some time zone). It was drawn as a fixed 1024x1024 page and rendered once;
+// the shipped file is 300,608 bytes. This program's only job is to deliver
+// that image to the harness output location, byte for byte, every run, and
+// to warn on stderr if the picture ever sits past the gate's limits.
+
+import { copyFileSync, mkdirSync, statSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const src = join(here, "entry.png");
+
+const bytes = statSync(src).size;
+const head = readFileSync(src).subarray(0, 24);
+const isPng =
+  head.length >= 24 &&
+  head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+const width = isPng ? head.readUInt32BE(16) : 0;
+const height = isPng ? head.readUInt32BE(20) : 0;
+
+if (!isPng) console.error("entry.png: not a PNG by its first bytes");
+if (bytes > 1048576) console.error(`entry.png: ${bytes} bytes, past the 1048576 cap`);
+if (width > 1024 || height > 1024)
+  console.error(`entry.png: ${width}x${height}, past the 1024x1024 cap`);
+
+mkdirSync(outDir, { recursive: true });
+copyFileSync(src, join(outDir, "entry.png"));
+
+console.log(`wrote entry.png (${bytes} bytes, ${width}x${height}) to ${outDir}`);
