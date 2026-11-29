@@ -8,11 +8,13 @@ Entry for the make.fun bounty **news-image-20261128**: sum up one day of world
 news in a single image.
 
 `entry.png` is a newspaper front page for **Saturday 28 November 2026**,
-built after that Saturday had ended in every time zone. It carries 17 stories
-— a lead, two side stories, eight grid stories, three sport stories and three
-one-line briefs — spanning the Mideast, Europe, Asia, North America, Latin
-America and the Pacific, across war, politics, migration, disaster, economy,
-technology, sport and culture.
+built after that Saturday had ended in every time zone. It carries 31 stories
+— a lead, two side stories, twenty grid stories, three sport stories and five
+one-line briefs — spanning the Mideast, Europe, Asia, East Asia, South Asia,
+Africa, North America, Latin America and the Pacific, across war, politics,
+migration, disaster, economy, finance, technology, sport and culture. This is
+the final edition: it supersedes the v1 entry (17 stories, 6 regions)
+submitted on 29 November.
 
 Every story was verified against the text of its source article (Reuters,
 AP, RFE/RL, Xinhua, AAP and official results listings): the event happened on
